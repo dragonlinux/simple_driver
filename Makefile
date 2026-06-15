@@ -10,12 +10,17 @@ all:
 
 clean:
 	rm -rf $(BUILD_DIR)
-	rm -f test_driver
+	rm -f test_driver compile_commands.json
 
 test: all
 	gcc -Wall -o test_driver test_driver.c
 
-.PHONY: all clean test
+# 生成 VS Code IntelliSense 数据库，首次 clone 或换内核后运行一次
+compdb:
+	rm -f compile_commands.json
+	bear make
+
+.PHONY: all clean test compdb
 
 else
 
